@@ -85,10 +85,14 @@ exports.createProduct = async (req, res) => {
             imageUrl: imageUrl || null
         });
 
+        const fullProduct = await Product.findByPk(product.id, {
+            include: [{ model: Category }]
+        });
+
         res.status(201).json({
             success: true,
             message: 'Producto creado correctamente',
-            data: product
+            data: fullProduct
         });
     } catch (error) {
         console.error('Error al crear producto:', error);
@@ -129,10 +133,14 @@ exports.updateProduct = async (req, res) => {
             imageUrl: imageUrl !== undefined ? imageUrl : product.imageUrl
         });
 
+        const fullProduct = await Product.findByPk(product.id, {
+            include: [{ model: Category }]
+        });
+
         res.json({
             success: true,
             message: 'Producto actualizado correctamente',
-            data: product
+            data: fullProduct
         });
     } catch (error) {
         console.error('Error al actualizar producto:', error);
